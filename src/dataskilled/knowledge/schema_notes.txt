@@ -1,0 +1,14 @@
+Table: olympics
+- Contains Olympic gold medal winners by event and year.
+- Columns: event, year, winner, country.
+- event: type of game (e.g., "100m Sprint", "Marathon", "Swimming 100m Freestyle").
+- winner: athlete name who won the gold medal.
+- country: nationality of the winner.
+
+Table: stocks
+- Contains daily stock price and volume data.
+- Columns: symbol, company_name, trade_date, open_price, close_price, volume.
+- symbol: stock ticker (e.g., AAPL, GOOGL, MSFT).
+- trade_date: date in YYYY-MM-DD format.
+- open_price, close_price: prices in dollars.
+- volume: number of shares traded.

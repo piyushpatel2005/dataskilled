@@ -1,0 +1,20 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Data and caches
+data/
+.chroma_db/
+.chroma_learnings/
+.chroma_db_test/
+.chroma_db_test_stocks/
+
+# Environment
+.env
