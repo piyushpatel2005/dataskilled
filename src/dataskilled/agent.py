@@ -3,12 +3,12 @@
 from typing import Annotated, Literal, TypedDict
 
 from langchain_core.messages import AIMessage, BaseMessage, HumanMessage, SystemMessage
-from langchain_openai import ChatOpenAI
 from langgraph.graph import StateGraph
 from langgraph.graph.message import add_messages
 from langgraph.prebuilt import ToolNode
 
 from dataskilled.knowledge.base import KnowledgeBase
+from dataskilled.llm_factory import LLMFactory
 from dataskilled.learnings.store import LearningsStore
 from dataskilled.tools import (
     create_execute_sql_tool,
@@ -48,7 +48,8 @@ def create_data_agent(
     db_url: str,
     knowledge_base: KnowledgeBase | None = None,
     learnings_store: LearningsStore | None = None,
-    model_name: str = "gpt-4o-mini",
+    provider: str = "openai",
+    model_name: str | None = None,
 ):
     """Create a self-learning data agent graph.
 
@@ -56,9 +57,10 @@ def create_data_agent(
         db_url: SQLite/PostgreSQL connection URL.
         knowledge_base: Optional knowledge base for context.
         learnings_store: Optional learnings store for self-learning.
-        model_name: OpenAI model name.
+        provider: LLM provider - "openai" or "mistral".
+        model_name: Model name. Defaults to gpt-4o-mini (openai) or mistral-small-latest (mistral).
     """
-    llm = ChatOpenAI(model=model_name, temperature=0)
+    llm = LLMFactory.create(provider=provider, model_name=model_name)
 
     introspect_schema = create_introspect_schema_tool(db_url)
     execute_sql = create_execute_sql_tool(db_url)

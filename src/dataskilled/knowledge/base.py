@@ -5,8 +5,19 @@ from typing import Optional
 
 from langchain_chroma import Chroma
 from langchain_community.document_loaders import DirectoryLoader, TextLoader
-from langchain_openai import OpenAIEmbeddings
+from langchain_core.embeddings import Embeddings
 from langchain_text_splitters import RecursiveCharacterTextSplitter
+
+
+def _get_embeddings(provider: str = "openai", model: str | None = None) -> Embeddings:
+    """Create embeddings based on provider."""
+    if provider == "mistral":
+        from langchain_mistralai import MistralAIEmbeddings
+
+        return MistralAIEmbeddings(model=model or "mistral-embed")
+    from langchain_openai import OpenAIEmbeddings
+
+    return OpenAIEmbeddings(model=model or "text-embedding-3-small")
 
 
 class KnowledgeBase:
@@ -16,11 +27,13 @@ class KnowledgeBase:
         self,
         persist_directory: str | Path = ".chroma_db",
         collection_name: str = "dataskilled_knowledge",
-        embedding_model: str = "text-embedding-3-small",
+        embedding_model: str | None = None,
+        embedding_provider: str = "openai",
     ):
         self.persist_directory = Path(persist_directory)
         self.collection_name = collection_name
-        self.embeddings = OpenAIEmbeddings(model=embedding_model)
+        default_model = "mistral-embed" if embedding_provider == "mistral" else "text-embedding-3-small"
+        self.embeddings = _get_embeddings(embedding_provider, embedding_model or default_model)
         self._vector_store: Optional[Chroma] = None
 
     @property

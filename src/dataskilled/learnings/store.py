@@ -5,7 +5,8 @@ from typing import Optional
 
 from langchain_chroma import Chroma
 from langchain_core.documents import Document
-from langchain_openai import OpenAIEmbeddings
+
+from dataskilled.knowledge.base import _get_embeddings
 
 
 class LearningsStore:
@@ -15,11 +16,13 @@ class LearningsStore:
         self,
         persist_directory: str | Path = ".chroma_learnings",
         collection_name: str = "dataskilled_learnings",
-        embedding_model: str = "text-embedding-3-small",
+        embedding_model: str | None = None,
+        embedding_provider: str = "openai",
     ):
         self.persist_directory = Path(persist_directory)
         self.collection_name = collection_name
-        self.embeddings = OpenAIEmbeddings(model=embedding_model)
+        default_model = "mistral-embed" if embedding_provider == "mistral" else "text-embedding-3-small"
+        self.embeddings = _get_embeddings(embedding_provider, embedding_model or default_model)
         self._vector_store: Optional[Chroma] = None
 
     @property

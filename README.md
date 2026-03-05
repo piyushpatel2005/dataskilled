@@ -20,8 +20,9 @@ cd dataskilled
 # Install dependencies (requires Python 3.10+)
 uv sync
 
-# Set your OpenAI API key
-export OPENAI_API_KEY=sk-...
+# Set your API key (OpenAI or Mistral)
+export OPENAI_API_KEY=sk-...   # for OpenAI
+# export MISTRAL_API_KEY=...   # for Mistral (set LLM_PROVIDER=mistral)
 
 # Load sample data into SQLite
 uv run python -m dataskilled.scripts.load_data
@@ -31,6 +32,9 @@ uv run python -m dataskilled.scripts.load_knowledge
 
 # Ask a question
 uv run python main.py "Who won the most Olympic gold medals?"
+
+# Use Mistral AI instead
+LLM_PROVIDER=mistral uv run python main.py "Your question"
 ```
 
 ## Architecture
@@ -139,9 +143,11 @@ Tests that require `OPENAI_API_KEY` are skipped if not set.
 
 ## Environment Variables
 
-| Variable         | Required | Description        |
-|------------------|----------|--------------------|
-| `OPENAI_API_KEY` | Yes      | OpenAI API key     |
+| Variable          | Required              | Description                    |
+|-------------------|-----------------------|--------------------------------|
+| `OPENAI_API_KEY`  | When using OpenAI     | OpenAI API key                 |
+| `MISTRAL_API_KEY` | When using Mistral   | Mistral API key                |
+| `LLM_PROVIDER`    | No (default: openai) | `openai` or `mistral`          |
 
 ## License
 
