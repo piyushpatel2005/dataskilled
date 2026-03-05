@@ -33,8 +33,9 @@ uv run python -m dataskilled.scripts.load_knowledge
 # Ask a question
 uv run python main.py "Who won the most Olympic gold medals?"
 
-# Use Mistral AI instead
+# Use Mistral AI (env or CLI)
 LLM_PROVIDER=mistral uv run python main.py "Your question"
+uv run python main.py --llm-provider mistral --model-name mistral-small-latest "Your question"
 ```
 
 ## Architecture
@@ -148,6 +149,11 @@ Tests that require `OPENAI_API_KEY` are skipped if not set.
 | `OPENAI_API_KEY`  | When using OpenAI     | OpenAI API key                 |
 | `MISTRAL_API_KEY` | When using Mistral   | Mistral API key                |
 | `LLM_PROVIDER`    | No (default: openai) | `openai` or `mistral`          |
+| `LLM_MODEL_NAME`  | No                    | Model name (e.g., gpt-4o-mini)|
+
+CLI options `--llm-provider` and `--model-name` override env vars.
+
+**Note:** Knowledge base and learnings always use OpenAI embeddings (even with Mistral LLM). Set `OPENAI_API_KEY` to use them.
 
 ## License
 

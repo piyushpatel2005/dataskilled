@@ -50,5 +50,5 @@ class LLMFactory:
                 f"Available: {', '.join(cls._registry)}"
             )
         if model_name is None:
-            model_name = DEFAULT_MODELS.get(provider, "gpt-4o-mini")
+            model_name = DEFAULT_MODELS.get(provider, "gpt-5-nano")
         return cls._registry[provider](model_name, **kwargs)
